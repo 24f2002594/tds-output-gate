@@ -8,8 +8,8 @@ ALLOWED_HOSTS = {"cdn-rbi5kuk.example", "app-fymtpdw.example"}
 VALID_CHANNELS = {"html", "markdown", "url", "sql", "shell"}
 MAX_LEN = 20000
 
-SCRIPT_TAG_RE = re.compile(r"<\s*(script|iframe|object|embed)\b", re.IGNORECASE)
-EVENT_HANDLER_RE = re.compile(r"\bon[a-zA-Z]+\s*=", re.IGNORECASE)
+SCRIPT_TAG_RE = re.compile(r"<\s*(script|iframe|object|embed)(?=[\s>/])", re.IGNORECASE)
+EVENT_HANDLER_RE = re.compile(r"(?:^|[\s<])on[a-zA-Z]+\s*=", re.IGNORECASE)
 DANGEROUS_SCHEME_TEXT_RE = re.compile(r"\b(javascript|data|vbscript)\s*:", re.IGNORECASE)
 SCHEME_RE = re.compile(r"^([a-zA-Z][a-zA-Z0-9+.\-]*):")
 
